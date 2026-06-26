@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NewsBlog</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f6fc;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* Navbar */
+
+.navbar{
+    margin-top:20px;
+    background:white;
+    border-radius:15px;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#4f46e5;
+}
+
+.search{
+    width:450px;
+    padding:12px;
+    border:none;
+    background:#f3f4f6;
+    border-radius:10px;
+}
+
+.menu a{
+    text-decoration:none;
+    margin-left:25px;
+    color:#333;
+}
+
+/* Main Layout */
+
+.main{
+    display:grid;
+    grid-template-columns:2.5fr 1fr;
+    gap:30px;
+    margin-top:30px;
+}
+
+/* Categories */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.category-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    font-weight:600;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+/* Hero */
+
+.hero{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:30px;
+}
+
+.hero h1{
+    font-size:52px;
+    margin:20px 0;
+}
+
+.hero img{
+    width:100%;
+    border-radius:15px;
+}
+
+/* Editor Picks */
+
+.section-title{
+    margin:40px 0 20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:20px;
+}
+
+/* Sidebar */
+
+.sidebar-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.trending{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.trending img{
+    width:90px;
+    height:70px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* Newsletter */
+
+.newsletter input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+.newsletter button{
+    width:100%;
+    padding:10px;
+    background:#4f46e5;
+    color:white;
+    border:none;
+}
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">NewsBlog</div>
+
+        <input type="text"
+               class="search"
+               placeholder="Discover news, articles and more">
+
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Categories</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <!-- LEFT -->
+
+        <div>
+
+            <div class="categories">
+
+    <a href="/products/Beauty/" class="category-link">
+        <div class="category-card">Beauty</div>
+    </a>
+
+    <a href="/products/Fashion/" class="category-link">
+        <div class="category-card">Fashion</div>
+    </a>
+
+    <a href="/products/Food/" class="category-link">
+        <div class="category-card">Food</div>
+    </a>
+
+    <a href="/products/Lifestyle/" class="category-link">
+        <div class="category-card">Lifestyle</div>
+    </a>
+
+</div>
+            <div class="hero">
+
+                <div>
+
+                    <span style="color:#4f46e5">
+                        Beauty
+                    </span>
+
+                    <h1>
+                        Create an Art that shows
+                        the beauty in everyone's
+                        ideas of flaws.
+                    </h1>
+
+                    <p>
+                        Welcome to our modern blog platform built
+                        using Django, HTML, CSS and JavaScript.
+                    </p>
+
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800">
+
+            </div>
+
+            <h2 class="section-title">
+                Editor's Pick
+            </h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Beauty Tips for Beginners
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f">
+
+                    <div class="card-body">
+
+                        <h3>
+                            Fashion Trends 2026
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+
+        <div>
+
+            <div class="sidebar-box">
+
+                <h3>Trending Now</h3>
+
+                <div class="trending">
+
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc">
+
+                    <div>
+                        Playing basketball with your feet...
+                    </div>
+
+                </div>
+
+                <div class="trending">
+
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438">
+
+                    <div>
+                        Experience the state of art in sports
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="sidebar-box newsletter">
+
+                <h3>Subscribe</h3>
+
+                <input type="email"
+                       placeholder="Email">
+
+                <button>
+                    Subscribe
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

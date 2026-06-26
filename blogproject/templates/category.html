@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category_name }}</title>
+</head>
+<body>
+
+<h1>{{ category_name }} Products</h1>
+
+{% for product in products %}
+    <div>
+        <h3>{{ product.name }}</h3>
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" width="200">
+        {% endif %}
+
+        <p>{{ product.description }}</p>
+        <p>₹{{ product.price }}</p>
+    </div>
+{% empty %}
+    <p>No products found.</p>
+{% endfor %}
+
+</body>
+</html>
